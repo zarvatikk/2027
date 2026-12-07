@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом ✨</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        /* Контейнер для снежинок */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Карточка открытки (эффект матового стекла) */
+        .card {
+            position: relative;
+            z-index: 2;
+            max-width: 520px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 45px 35px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 
+                        inset 0 0 20px rgba(255, 215, 0, 0.05);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        /* Декоративный золотой акцент сверху */
+        .star {
+            font-size: 28px;
+            color: #f3d078;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #fff 0%, #f3d078 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+        }
+
+        .message {
+            font-size: 15px;
+            line-height: 1.8;
+            font-weight: 300;
+            color: #e0e6ed;
+            margin-bottom: 30px;
+        }
+
+        .message p {
+            margin-bottom: 16px;
+        }
+
+        .highlight {
+            color: #f3d078;
+            font-weight: 400;
+        }
+
+        /* Интерактивная кнопка */
+        .wish-btn {
+            background: transparent;
+            color: #f3d078;
+            border: 1px solid rgba(243, 208, 120, 0.5);
+            padding: 12px 28px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .wish-btn:hover {
+            background: rgba(243, 208, 120, 0.15);
+            border-color: #f3d078;
+            box-shadow: 0 0 20px rgba(243, 208, 120, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Секретное послание по клику */
+        .secret-note {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.8s ease;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 20px;
+            color: #f3d078;
+            margin-top: 0;
+        }
+
+        .secret-note.show {
+            max-height: 150px;
+            opacity: 1;
+            margin-top: 25px;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; text-shadow: 0 0 15px rgba(243, 208, 120, 0.8); }
+        }
+        /* Мягкое переливающееся сияние на фоне */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: 0;
+            pointer-events: none;
+            animation: floatGlow 10s ease-in-out infinite alternate;
+        }
+        body::before {
+            background: rgba(243, 208, 120, 0.14); /* Тёплое золото */
+            top: -100px;
+            left: -100px;
+        }
+        body::after {
+            background: rgba(65, 115, 185, 0.18); /* Глубокий зимний синий */
+            bottom: -120px;
+            right: -80px;
+            animation-delay: -5s;
+        }
+
+        /* Размытые огоньки гирлянды сверху (боке) */
+        .garland {
+            position: fixed;
+            top: -15px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .garland span {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #f3d078;
+            filter: blur(4px);
+            box-shadow: 0 0 20px 6px rgba(243, 208, 120, 0.5);
+            animation: twinkle 3s infinite alternate;
+        }
+        .garland span:nth-child(even) {
+            background: #ff9e7d;
+            box-shadow: 0 0 20px 6px rgba(255, 158, 125, 0.4);
+            animation-duration: 4s;
+            margin-top: 12px;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 40px) scale(1.2); }
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.25; transform: scale(0.8); }
+            100% { opacity: 0.85; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+    <div class="garland">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="card">
+        <div class="star">✦</div>
+        <h1>С Новым Годом, [Имя]!</h1>
+        
+        <div class="message">
+            <p>Говорят, в новогоднюю ночь принято загадывать желания. Но когда смотришь на человека с таким <span class="highlight">блестящим умом, характером и невероятной энергетикой</span>, понимаешь — тебе не нужна магия, ты сама способна превратить в реальность любую мечту.</p>
+            
+            <p>Пусть 2027-й будет полон моментов, от которых по-настоящему горят глаза, лёгких решений и поводов для той самой <span class="highlight">ослепительной улыбки</span>, рядом с которой всё вокруг становится теплее.</p>
+        </div>
+
+        <button class="wish-btn" onclick="revealSecret()">Открыть пожелание</button>
+
+        <div class="secret-note" id="secret">
+            «Самое редкое сочетание — когда за потрясающей красотой скрывается ещё более глубокий и блестящий ум. Оставайся собой в новом году ✨»
+        </div>
+
+        <div class="signature">От [Zærvatikk] • 2027</div>
+    </div>
+
+    <script>
+        // Скрипт для падающего снега / звёздной пыли
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const particleCount = 90;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2 + 0.5,
+                speedY: Math.random() * 0.8 + 0.2,
+                speedX: (Math.random() - 0.5) * 0.4,
+                opacity: Math.random() * 0.7 + 0.2
+            });
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, width, height);
+            
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.isGold ? `rgba(243, 208, 120, ${p.opacity})` : `rgba(255, 255, 255, ${p.opacity})`;
+
+                p.y += p.speedY;
+                p.x += p.speedX;
+
+                if (p.y > height) {
+                    p.y = 0;
+                    p.x = Math.random() * width;
+                }
+                if (p.x > width) p.x = 0;
+                if (p.x < 0) p.x = width;
+            });
+
+            requestAnimationFrame(drawParticles);
+        }
+
+        drawParticles();
+
+       // Показ скрытого комплимента с золотыми искрами и эффектом печати
+        function revealSecret() {
+            const secret = document.getElementById('secret');
+            const btn = document.querySelector('.wish-btn');
+            const text = secret.innerText.trim();
+            
+            secret.innerText = '';
+            secret.classList.add('show');
+            btn.style.display = 'none';
+
+            // Золотой салют из центра экрана
+            for (let i = 0; i < 45; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4 + 1.5;
+                particles.push({
+                    x: width / 2,
+                    y: height / 2 + 40,
+                    radius: Math.random() * 2.5 + 1,
+                    speedY: Math.sin(angle) * speed,
+                    speedX: Math.cos(angle) * speed,
+                    opacity: 1,
+                    isGold: true
+                });
+            }
+
+            // Эффект плавного набора текста по буквам
+            let i = 0;
+            const typing = setInterval(() => {
+                secret.textContent += text[i];
+                i++;
+                if (i >= text.length) clearInterval(typing);
+            }, 35);
+        }
+        // Лёгкий 3D-наклон карточки при движении мыши
+        const card = document.querySelector('.card');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 35;
+            const y = (window.innerHeight / 2 - e.pageY) / 35;
+            card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+    </script>
+</body>
+</html>
