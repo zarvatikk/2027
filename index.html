@@ -369,5 +369,72 @@
             card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
         });
     </script>
+    <script>
+(() => {
+    const fc = document.createElement('canvas');
+    fc.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:1';
+    document.body.appendChild(fc);
+    const fctx = fc.getContext('2d');
+    let fw = fc.width = window.innerWidth, fh = fc.height = window.innerHeight;
+    window.addEventListener('resize', () => { fw = fc.width = window.innerWidth; fh = fc.height = window.innerHeight; });
+
+    const sparks = [];
+    // Яркая праздничная палитра: золото, малиновый, бирюзовый, сиреневый, изумрудный, коралловый
+    const colors = ['#ffd700', '#ff4d6d', '#00f5d4', '#b5179e', '#3a86ff', '#ff9e00', '#70e000', '#ff758f'];
+
+    function boom(x, y, count = 46) {
+        const col1 = colors[Math.floor(Math.random() * colors.length)];
+        const col2 = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < count; i++) {
+            const a = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.25;
+            const s = Math.random() * 3.8 + 1.2;
+            sparks.push({
+                x, y,
+                vx: Math.cos(a) * s,
+                vy: Math.sin(a) * s,
+                alpha: 1,
+                col: i % 2 === 0 ? col1 : col2, // Чередуем два цвета в одном залпе
+                size: Math.random() * 2.2 + 1
+            });
+        }
+    }
+
+    // Разноцветные салюты на фоне
+    setInterval(() => {
+        boom(Math.random() * fw * 0.8 + fw * 0.1, Math.random() * fh * 0.45 + fh * 0.08, 42);
+    }, 2000);
+
+    // Мощный разноцветный залп при нажатии на кнопку пожелания
+    const btn = document.querySelector('.wish-btn');
+    if (btn) btn.addEventListener('click', () => {
+        boom(fw * 0.22, fh * 0.3, 60);
+        setTimeout(() => boom(fw * 0.78, fh * 0.28, 60), 220);
+        setTimeout(() => boom(fw * 0.5, fh * 0.18, 75), 450);
+    });
+
+    function loop() {
+        fctx.clearRect(0, 0, fw, fh);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+            const p = sparks[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.04;
+            p.vx *= 0.98;
+            p.alpha -= 0.015;
+            if (p.alpha <= 0) { sparks.splice(i, 1); continue; }
+            fctx.globalAlpha = p.alpha;
+            fctx.shadowBlur = 8;
+            fctx.shadowColor = p.col;
+            fctx.fillStyle = p.col;
+            fctx.beginPath();
+            fctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            fctx.fill();
+        }
+        fctx.shadowBlur = 0;
+        requestAnimationFrame(loop);
+    }
+    loop();
+})();
+</script>
 </body>
 </html>
