@@ -332,7 +332,7 @@
         function revealSecret() {
             const secret = document.getElementById('secret');
             const btn = document.querySelector('.wish-btn');
-            const text = secret.innerText.trim();
+            const text = secret.textContent.trim();
             
             secret.innerText = '';
             secret.classList.add('show');
