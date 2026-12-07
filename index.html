@@ -148,6 +148,47 @@
             0%, 100% { transform: scale(1); opacity: 0.8; }
             50% { transform: scale(1.15); opacity: 1; text-shadow: 0 0 15px rgba(243, 208, 120, 0.8); }
         }
+        /* Адаптация под экраны телефонов */
+@media screen and (max-width: 600px) {
+    body {
+        overflow-y: auto;
+        padding: 15px;
+    }
+    .card {
+        padding: 26px 20px;
+        border-radius: 20px;
+    }
+    .star {
+        font-size: 22px;
+        margin-bottom: 8px;
+    }
+    h1 {
+        font-size: 26px;
+        margin-bottom: 14px;
+    }
+    .message {
+        font-size: 13.5px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+    .message p {
+        margin-bottom: 10px;
+    }
+    .wish-btn {
+        padding: 10px 22px;
+        font-size: 11.5px;
+    }
+    .secret-note {
+        font-size: 17px;
+    }
+    .secret-note.show {
+        margin-top: 16px;
+    }
+    .signature {
+        margin-top: 20px;
+        font-size: 11px;
+    }
+}
         /* Мягкое переливающееся сияние на фоне */
         body::before, body::after {
             content: '';
@@ -219,7 +260,7 @@
 
     <div class="card">
         <div class="star">✦</div>
-        <h1>С Новым Годом, [Ниночка]!</h1>
+        <h1>С Новым Годом, Ниночка!</h1>
         
         <div class="message">
             <p>Говорят, в новогоднюю ночь принято загадывать желания. Но когда смотришь на человека с таким <span class="highlight">блестящим умом, характером и невероятной энергетикой</span>, понимаешь — тебе не нужна магия, ты сама способна превратить в реальность любую мечту.</p>
@@ -233,7 +274,7 @@
             «Самое редкое сочетание — когда за потрясающей красотой скрывается ещё более глубокий и блестящий ум. Оставайся собой в новом году ✨»
         </div>
 
-        <div class="signature">От [Zærvatikk] • 2027</div>
+        <div class="signature">От Zærvatikk • 2027</div>
     </div>
 
     <script>
