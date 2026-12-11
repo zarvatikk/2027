@@ -69,7 +69,7 @@
             position: fixed;
             top: max(14px, env(safe-area-inset-top));
             right: 16px;
-            z-index: 30;
+            z-index: 50;
             background: rgba(15, 20, 30, 0.72);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -87,6 +87,7 @@
             font-weight: 500;
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            touch-action: manipulation;
         }
 
         .sound-toggle:hover {
@@ -125,7 +126,7 @@
 
         .card {
             position: relative;
-            z-index: 15;
+            z-index: 20;
             max-width: 500px;
             width: 100%;
             max-height: calc(100dvh - 115px);
@@ -142,7 +143,6 @@
                         inset 0 0 25px rgba(243, 208, 120, 0.06);
             animation: fadeIn 1.2s ease-out;
             transition: transform 0.15s ease-out, box-shadow 0.3s ease;
-            transform-style: preserve-3d;
         }
 
         .card::-webkit-scrollbar {
@@ -165,7 +165,7 @@
 
         .card-content {
             position: relative;
-            z-index: 1;
+            z-index: 2;
         }
 
         .star {
@@ -175,6 +175,7 @@
             display: inline-block;
             animation: pulse 3s infinite ease-in-out;
             cursor: pointer;
+            touch-action: manipulation;
         }
 
         h1 {
@@ -185,39 +186,7 @@
             background: linear-gradient(135deg, #fff 0%, #f3d078 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 14px;
-        }
-
-        .countdown {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
             margin-bottom: 18px;
-        }
-
-        .time-box {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(243, 208, 120, 0.22);
-            border-radius: 10px;
-            padding: 6px 8px;
-            min-width: 58px;
-        }
-
-        .time-val {
-            display: block;
-            font-size: 16px;
-            font-weight: 600;
-            color: #f3d078;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .time-label {
-            display: block;
-            font-size: 9.5px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: rgba(224, 230, 237, 0.65);
-            margin-top: 2px;
         }
 
         .message {
@@ -244,11 +213,12 @@
 
         .wish-btn {
             position: relative;
+            z-index: 25;
             overflow: hidden;
-            background: rgba(243, 208, 120, 0.1);
+            background: rgba(243, 208, 120, 0.12);
             color: #f3d078;
             border: 1px solid rgba(243, 208, 120, 0.6);
-            padding: 11px 28px;
+            padding: 12px 28px;
             font-family: inherit;
             font-size: 12.5px;
             font-weight: 500;
@@ -257,6 +227,7 @@
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s ease;
+            touch-action: manipulation;
         }
 
         .wish-btn::before {
@@ -268,6 +239,7 @@
             height: 100%;
             background: linear-gradient(90deg, transparent, rgba(243, 208, 120, 0.35), transparent);
             animation: btnShimmer 3.5s infinite;
+            pointer-events: none;
         }
 
         .wish-btn:hover {
@@ -327,6 +299,7 @@
             inset: -200px 0 0 0;
             background-repeat: repeat;
             animation: snowfall linear infinite;
+            pointer-events: none;
         }
 
         .snow-front {
@@ -351,12 +324,14 @@
             left: 0;
             width: 100%;
             height: 75px;
+            pointer-events: none;
         }
 
         .drift {
             position: absolute;
             bottom: -25px;
             border-radius: 50% 50% 0 0;
+            pointer-events: none;
         }
 
         .drift-back {
@@ -390,11 +365,12 @@
             position: absolute;
             bottom: 16px;
             left: -80px;
-            z-index: 3;
+            z-index: 10;
             animation: runAcross 15s linear infinite;
             filter: drop-shadow(0 0 8px rgba(148, 163, 184, 0.25));
             pointer-events: auto;
             cursor: pointer;
+            touch-action: manipulation;
         }
 
         .snowman {
@@ -605,7 +581,7 @@
             .card {
                 max-width: 390px;
                 max-height: calc(100dvh - 118px);
-                padding: 18px 16px 16px;
+                padding: 20px 16px 18px;
                 border-radius: 18px;
                 transform: none !important;
             }
@@ -614,35 +590,20 @@
                 margin-bottom: 4px;
             }
             h1 {
-                font-size: 23px;
-                margin-bottom: 10px;
-            }
-            .countdown {
-                gap: 6px;
+                font-size: 24px;
                 margin-bottom: 12px;
             }
-            .time-box {
-                padding: 4px 6px;
-                min-width: 50px;
-                border-radius: 8px;
-            }
-            .time-val {
-                font-size: 14px;
-            }
-            .time-label {
-                font-size: 8.5px;
-            }
             .message {
-                font-size: 12.8px;
-                line-height: 1.52;
-                margin-bottom: 14px;
+                font-size: 13.2px;
+                line-height: 1.55;
+                margin-bottom: 16px;
             }
             .message p {
-                margin-bottom: 8px;
+                margin-bottom: 9px;
             }
             .wish-btn {
-                padding: 9px 22px;
-                font-size: 11px;
+                padding: 10px 22px;
+                font-size: 11.5px;
                 letter-spacing: 1.1px;
             }
             .secret-note {
@@ -653,7 +614,7 @@
                 border-radius: 12px;
             }
             .signature {
-                margin-top: 12px;
+                margin-top: 14px;
                 font-size: 10px;
             }
             .hint {
@@ -678,19 +639,16 @@
             }
             .card {
                 max-height: calc(100dvh - 102px);
-                padding: 14px 14px 12px;
+                padding: 16px 14px 14px;
             }
             h1 {
-                font-size: 20px;
-                margin-bottom: 8px;
-            }
-            .countdown {
+                font-size: 21px;
                 margin-bottom: 10px;
             }
             .message {
-                font-size: 12px;
-                line-height: 1.45;
-                margin-bottom: 12px;
+                font-size: 12.2px;
+                line-height: 1.48;
+                margin-bottom: 14px;
             }
             .secret-note {
                 font-size: 13.5px;
@@ -718,16 +676,18 @@
         <div class="card-content">
             <div class="star" id="magic-star" title="Нажми для искр">✦</div>
             <h1>С Новым Годом, Ninochka!</h1>
+
             <div class="message">
             <p>Говорят, в новогоднюю ночь принято загадывать желания, но тебе, кажется, совсем не нужна эта fucking magic. С твоим <span class="highlight">острым умом, характером и невероятной харизмой</span>, понимаешь - ты сама способна воплотить в реальность любую свою заветную мечту.</p>
             
             <p>Пусть в 2027-м у тебя будет все, чего действительно хочется: <span class="highlight">вдохновение, свобода, исполнение самых дерзких планов и как можно больше поводов для твоей улыбки</span> — она у тебя совершенно обезоруживающая.</p>
         </div>
 
-        <button class="wish-btn" onclick="revealSecret()">Открыть пожелание</button>
 
-        <div class="secret-note" id="secret">
-            «Миллионы приходят и уходят, не в них счастье, а в живых эмоциях и людях, которые рядом здесь и сейчас. Salut, my Chaos Creator. Хатысæй хо, кæуылты у. Ашы хатт нæ фесæфдтæн❤️»  </div>
+            <button type="button" class="wish-btn" id="wish-btn">Открыть пожелание</button>
+
+            <div class="secret-note" id="secret" data-text="«Миллионы приходят и уходят — не в них счастье, а в живых эмоциях и людях, которые рядом здесь и сейчас. Salut my Chaos Creator. Хатысæй хо, кæуылты у. Ашы хатт нæ фесæфдтæн❤️»"></div>
+
             <div class="signature">От WhoisTame • 2027</div>
             <div class="hint">Нажми на небо или снеговика ✨</div>
         </div>
@@ -760,43 +720,7 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            function declOfNum(n, titles) {
-                return titles[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2)];
-            }
-
-            function updateCountdown() {
-                const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
-                const now = Date.now();
-                const diff = targetDate - now;
-
-                const countdownEl = document.getElementById('countdown');
-                if (!countdownEl) return;
-
-                if (diff <= 0) {
-                    countdownEl.innerHTML = '<div class="highlight" style="font-size: 14px; letter-spacing: 1px;">✨ С Новым 2027 Годом! ✨</div>';
-                    return;
-                }
-
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const minutes = Math.floor((diff / 1000 / 60) % 60);
-                const seconds = Math.floor((diff / 1000) % 60);
-
-                document.getElementById('days').textContent = String(days).padStart(2, '0');
-                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-
-                document.getElementById('days-lbl').textContent = declOfNum(days, ['день', 'дня', 'дней']);
-                document.getElementById('hours-lbl').textContent = declOfNum(hours, ['час', 'часа', 'часов']);
-                document.getElementById('minutes-lbl').textContent = declOfNum(minutes, ['минута', 'минуты', 'минут']);
-                document.getElementById('seconds-lbl').textContent = declOfNum(seconds, ['секунда', 'секунды', 'секунд']);
-            }
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
-
-            // Бодрая праздничная мелодия с колокольчиками, басом и гармонией (We Wish You a Merry Christmas + Jingle Bells)
+        function startApp() {
             let audioCtx = null;
             let isPlaying = false;
             let melodyTimer = null;
@@ -805,7 +729,6 @@
             const soundText = document.getElementById('sound-text');
 
             const upbeatTrack = [
-                // Jingle Bells (бодрый темп + басовая нота b)
                 { f: 659.25, b: 130.81, d: 0.19 }, { f: 659.25, b: 0, d: 0.19 }, { f: 659.25, b: 196.00, d: 0.38 },
                 { f: 659.25, b: 130.81, d: 0.19 }, { f: 659.25, b: 0, d: 0.19 }, { f: 659.25, b: 196.00, d: 0.38 },
                 { f: 659.25, b: 130.81, d: 0.19 }, { f: 783.99, b: 0, d: 0.19 }, { f: 523.25, b: 164.81, d: 0.28 }, { f: 587.33, b: 0, d: 0.10 }, { f: 659.25, b: 196.00, d: 0.58 },
@@ -814,7 +737,6 @@
                 { f: 698.46, b: 130.81, d: 0.19 }, { f: 659.25, b: 0, d: 0.19 }, { f: 659.25, b: 196.00, d: 0.19 }, { f: 659.25, b: 0, d: 0.10 }, { f: 659.25, b: 0, d: 0.10 },
                 { f: 659.25, b: 146.83, d: 0.19 }, { f: 587.33, b: 0, d: 0.19 }, { f: 587.33, b: 196.00, d: 0.19 }, { f: 659.25, b: 0, d: 0.19 }, { f: 587.33, b: 146.83, d: 0.38 }, { f: 783.99, b: 196.00, d: 0.38 },
 
-                // Вторая часть припева (подъём вверх)
                 { f: 659.25, b: 130.81, d: 0.19 }, { f: 659.25, b: 0, d: 0.19 }, { f: 659.25, b: 196.00, d: 0.38 },
                 { f: 659.25, b: 130.81, d: 0.19 }, { f: 659.25, b: 0, d: 0.19 }, { f: 659.25, b: 196.00, d: 0.38 },
                 { f: 659.25, b: 130.81, d: 0.19 }, { f: 783.99, b: 0, d: 0.19 }, { f: 523.25, b: 164.81, d: 0.28 }, { f: 587.33, b: 0, d: 0.10 }, { f: 659.25, b: 196.00, d: 0.58 },
@@ -825,67 +747,69 @@
             ];
 
             function initAudio() {
-                if (!audioCtx) {
-                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                    if (AudioContextClass) {
-                        audioCtx = new AudioContextClass();
+                try {
+                    if (!audioCtx) {
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (AudioContextClass) {
+                            audioCtx = new AudioContextClass();
+                        }
                     }
-                }
-                if (audioCtx && audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
+                    if (audioCtx && audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                } catch (e) {}
             }
 
             function playFestiveStep(freq, bassFreq, duration) {
                 if (!audioCtx) return;
-                const now = audioCtx.currentTime;
+                try {
+                    const now = audioCtx.currentTime;
 
-                // Основной звонкий колокольчик (основная нота + октавный обертон)
-                const osc = audioCtx.createOscillator();
-                const bellOver = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                const bellGain = audioCtx.createGain();
+                    const osc = audioCtx.createOscillator();
+                    const bellOver = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    const bellGain = audioCtx.createGain();
 
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(freq, now);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
 
-                bellOver.type = 'sine';
-                bellOver.frequency.setValueAtTime(freq * 2, now);
+                    bellOver.type = 'sine';
+                    bellOver.frequency.setValueAtTime(freq * 2, now);
 
-                gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.linearRampToValueAtTime(0.095, now + 0.015);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.35);
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.linearRampToValueAtTime(0.095, now + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.35);
 
-                bellGain.gain.setValueAtTime(0.0001, now);
-                bellGain.gain.linearRampToValueAtTime(0.032, now + 0.01);
-                bellGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.85);
+                    bellGain.gain.setValueAtTime(0.0001, now);
+                    bellGain.gain.linearRampToValueAtTime(0.032, now + 0.01);
+                    bellGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.85);
 
-                osc.connect(gain);
-                bellOver.connect(bellGain);
-                gain.connect(audioCtx.destination);
-                bellGain.connect(audioCtx.destination);
+                    osc.connect(gain);
+                    bellOver.connect(bellGain);
+                    gain.connect(audioCtx.destination);
+                    bellGain.connect(audioCtx.destination);
 
-                osc.start(now);
-                bellOver.start(now);
-                osc.stop(now + duration * 1.4);
-                bellOver.stop(now + duration * 0.9);
+                    osc.start(now);
+                    bellOver.start(now);
+                    osc.stop(now + duration * 1.4);
+                    bellOver.stop(now + duration * 0.9);
 
-                // Пружинистый басовый аккомпанемент
-                if (bassFreq > 0) {
-                    const bassOsc = audioCtx.createOscillator();
-                    const bassGain = audioCtx.createGain();
-                    bassOsc.type = 'sine';
-                    bassOsc.frequency.setValueAtTime(bassFreq, now);
+                    if (bassFreq > 0) {
+                        const bassOsc = audioCtx.createOscillator();
+                        const bassGain = audioCtx.createGain();
+                        bassOsc.type = 'sine';
+                        bassOsc.frequency.setValueAtTime(bassFreq, now);
 
-                    bassGain.gain.setValueAtTime(0.0001, now);
-                    bassGain.gain.linearRampToValueAtTime(0.075, now + 0.02);
-                    bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+                        bassGain.gain.setValueAtTime(0.0001, now);
+                        bassGain.gain.linearRampToValueAtTime(0.075, now + 0.02);
+                        bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
 
-                    bassOsc.connect(bassGain);
-                    bassGain.connect(audioCtx.destination);
-                    bassOsc.start(now);
-                    bassOsc.stop(now + 0.28);
-                }
+                        bassOsc.connect(bassGain);
+                        bassGain.connect(audioCtx.destination);
+                        bassOsc.start(now);
+                        bassOsc.stop(now + 0.28);
+                    }
+                } catch (e) {}
             }
 
             function toggleMusic(forceState) {
@@ -894,8 +818,8 @@
                 clearTimeout(melodyTimer);
 
                 if (isPlaying) {
-                    soundIcon.textContent = '🎶';
-                    soundText.textContent = 'Играет';
+                    if (soundIcon) soundIcon.textContent = '🎶';
+                    if (soundText) soundText.textContent = 'Играет';
                     let step = 0;
                     function next() {
                         if (!isPlaying) return;
@@ -906,15 +830,17 @@
                     }
                     next();
                 } else {
-                    soundIcon.textContent = '🔇';
-                    soundText.textContent = 'Музыка';
+                    if (soundIcon) soundIcon.textContent = '🔇';
+                    if (soundText) soundText.textContent = 'Музыка';
                 }
             }
 
-            soundBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                toggleMusic();
-            });
+            if (soundBtn) {
+                soundBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleMusic();
+                });
+            }
 
             const snowCanvas = document.getElementById('snow-canvas');
             const ctx = snowCanvas.getContext('2d');
@@ -1049,35 +975,40 @@
             const cardEl = document.getElementById('card');
             let secretOpened = false;
 
-            wishBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (secretOpened) return;
-                secretOpened = true;
+            if (wishBtn && secretEl) {
+                wishBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (secretOpened) return;
+                    secretOpened = true;
 
-                if (!isPlaying) {
-                    toggleMusic(true);
-                }
+                    try {
+                        if (!isPlaying) {
+                            toggleMusic(true);
+                        }
+                    } catch (err) {}
 
-                const text = secretEl.getAttribute('data-text') || '';
-                secretEl.textContent = '';
-                secretEl.classList.add('show');
-                wishBtn.style.display = 'none';
+                    const text = secretEl.getAttribute('data-text') || '';
+                    secretEl.textContent = '';
+                    secretEl.classList.add('show');
 
-                const rect = wishBtn.getBoundingClientRect();
-                spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 70);
+                    const rect = wishBtn.getBoundingClientRect();
+                    wishBtn.style.display = 'none';
 
-                boom(fw * 0.22, fh * 0.3, 65);
-                setTimeout(() => boom(fw * 0.78, fh * 0.28, 65), 220);
-                setTimeout(() => boom(fw * 0.5, fh * 0.18, 80), 450);
+                    spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 70);
 
-                let idx = 0;
-                const typing = setInterval(() => {
-                    secretEl.textContent += text.charAt(idx);
-                    cardEl.scrollTop = cardEl.scrollHeight;
-                    idx++;
-                    if (idx >= text.length) clearInterval(typing);
-                }, 32);
-            });
+                    boom(fw * 0.22, fh * 0.3, 65);
+                    setTimeout(() => boom(fw * 0.78, fh * 0.28, 65), 220);
+                    setTimeout(() => boom(fw * 0.5, fh * 0.18, 80), 450);
+
+                    let idx = 0;
+                    const typing = setInterval(() => {
+                        secretEl.textContent += text.charAt(idx);
+                        if (cardEl) cardEl.scrollTop = cardEl.scrollHeight;
+                        idx++;
+                        if (idx >= text.length) clearInterval(typing);
+                    }, 32);
+                });
+            }
 
             document.addEventListener('click', (e) => {
                 if (e.target.closest('.card') || e.target.closest('.sound-toggle') || e.target.closest('#snowman-runner')) return;
@@ -1086,37 +1017,49 @@
             });
 
             const magicStar = document.getElementById('magic-star');
-            magicStar.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const rect = magicStar.getBoundingClientRect();
-                spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 45);
-                boom(fw * 0.5, fh * 0.2, 60);
-            });
+            if (magicStar) {
+                magicStar.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const rect = magicStar.getBoundingClientRect();
+                    spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 45);
+                    boom(fw * 0.5, fh * 0.2, 60);
+                });
+            }
 
             const snowmanRunner = document.getElementById('snowman-runner');
             const snowman = document.getElementById('snowman');
-            snowmanRunner.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const rect = snowmanRunner.getBoundingClientRect();
-                spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 35);
-                snowman.classList.remove('jump-boost');
-                void snowman.offsetWidth;
-                snowman.classList.add('jump-boost');
-            });
+            if (snowmanRunner && snowman) {
+                snowmanRunner.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const rect = snowmanRunner.getBoundingClientRect();
+                    spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 35);
+                    snowman.classList.remove('jump-boost');
+                    void snowman.offsetWidth;
+                    snowman.classList.add('jump-boost');
+                });
+            }
 
             const glare = document.getElementById('glare');
-            document.addEventListener('mousemove', (e) => {
-                if (window.innerWidth <= 600) return;
-                const x = (window.innerWidth / 2 - e.pageX) / 40;
-                const y = (window.innerHeight / 2 - e.pageY) / 40;
-                cardEl.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+            if (cardEl && glare) {
+                document.addEventListener('mousemove', (e) => {
+                    if (window.innerWidth <= 600) return;
+                    const x = (window.innerWidth / 2 - e.pageX) / 40;
+                    const y = (window.innerHeight / 2 - e.pageY) / 40;
+                    cardEl.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
 
-                const rect = cardEl.getBoundingClientRect();
-                const gx = e.clientX - rect.left;
-                const gy = e.clientY - rect.top;
-                glare.style.background = `radial-gradient(circle at ${gx}px ${gy}px, rgba(243, 208, 120, 0.16), transparent 60%)`;
-            });
-        });
+                    const rect = cardEl.getBoundingClientRect();
+                    const gx = e.clientX - rect.left;
+                    const gy = e.clientY - rect.top;
+                    glare.style.background = `radial-gradient(circle at ${gx}px ${gy}px, rgba(243, 208, 120, 0.16), transparent 60%)`;
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startApp);
+        } else {
+            startApp();
+        }
     </script>
 </body>
 </html>
