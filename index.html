@@ -124,7 +124,8 @@
             margin-top: 12px;
         }
 
-        .card {
+                .card {
+            display: none;
             position: relative;
             z-index: 20;
             max-width: 500px;
@@ -141,12 +142,13 @@
             text-align: center;
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.72),
                         inset 0 0 25px rgba(243, 208, 120, 0.06);
-            animation: fadeIn 1.2s ease-out;
             transition: transform 0.15s ease-out, box-shadow 0.3s ease;
         }
 
         .card::-webkit-scrollbar {
-            display: none;
+             display: none;
+             position: relative;
+
         }
 
         .card-glare {
@@ -654,7 +656,514 @@
                 font-size: 13.5px;
                 padding: 8px 10px;
             }
-        }
+        }/* ================= СТАРТОВЫЙ КОНВЕРТ ================= */
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.envelope-screen.hidden {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+}
+
+.envelope-screen.hidden .envelope-label,
+.envelope-wrapper.opening + .envelope-label {
+    opacity: 0 !important;
+    animation: none !important;
+    transition: opacity 0.3s ease;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 320px;
+    height: 210px;
+    cursor: pointer;
+    perspective: 1000px;
+    animation: envelopeFloat 3.5s ease-in-out infinite;
+    touch-action: manipulation;
+}
+
+.envelope-wrapper.opening {
+    animation: none;
+}
+
+.envelope-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #162033 0%, #0d1320 100%);
+    border: 1.5px solid rgba(243, 208, 120, 0.55);
+    border-radius: 14px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75),
+                0 0 30px rgba(243, 208, 120, 0.15),
+                inset 0 0 20px rgba(243, 208, 120, 0.08);
+    overflow: hidden;
+}
+.envelope-letter-preview {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 10px;
+    height: 170px;
+    background: linear-gradient(180deg, #1f2d47 0%, #131b2b 100%);
+    border: 1px solid rgba(243, 208, 120, 0.4);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f3d078;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1;
+}
+
+.envelope-wrapper.opening .envelope-letter-preview {
+    transform: translateY(-85px);
+}
+
+.envelope-pocket {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.envelope-pocket::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(22, 32, 51, 0.92) 0%, #0e1524 100%);
+    clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-pocket::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(243, 208, 120, 0.25), transparent 60%);
+    clip-path: polygon(0 100%, 50% 52%, 100% 100%);
+    border-top: 1px solid rgba(243, 208, 120, 0.35);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 118px;
+    background: linear-gradient(180deg, #1e2c46 0%, #131c2e 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 0.65s ease-in-out;
+    z-index: 3;
+    border-top: 1px solid rgba(243, 208, 120, 0.6);
+}
+
+.envelope-wrapper.opening .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+.wax-seal {
+    position: absolute;
+    top: 86px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffe699 0%, #d4a038 55%, #996b15 100%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(243, 208, 120, 0.5),
+                inset 0 0 0 3px rgba(130, 88, 15, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: #3d2804;
+    z-index: 5;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.envelope-wrapper.opening .wax-seal {
+    transform: translateX(-50%) scale(1.4);
+    opacity: 0;
+}
+
+.envelope-label {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 13.5px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #f3d078;
+    text-shadow: 0 2px 12px rgba(243, 208, 120, 0.4);
+    animation: pulseText 2.4s ease-in-out infinite;
+    cursor: pointer;
+}
+
+.card {
+    opacity: 0;
+    transform: translateY(25px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.card.revealed {
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+/* ================= ПОДАРОЧНЫЕ БИЛЕТЫ ================= */
+.gifts-section {
+    display: none;
+    opacity: 0;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px dashed rgba(243, 208, 120, 0.28);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(12px);
+}
+
+.gifts-section.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gifts-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: #f3d078;
+    margin-bottom: 14px;
+    font-weight: 500;
+}
+
+.ticket {
+    position: relative;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.choice-ticket {
+    background: linear-gradient(135deg, rgba(25, 36, 56, 0.9) 0%, rgba(14, 21, 35, 0.95) 100%);
+    border: 1px solid rgba(243, 208, 120, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.ticket-header {
+    padding: 9px 14px;
+    background: rgba(243, 208, 120, 0.1);
+    border-bottom: 1px dashed rgba(243, 208, 120, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #f3d078;
+}
+.choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+}
+
+.choice-grid::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 50%;
+    border-left: 1px dashed rgba(243, 208, 120, 0.35);
+    pointer-events: none;
+}
+
+.choice-option {
+    position: relative;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    touch-action: manipulation;
+}
+
+.choice-option:hover {
+    background: rgba(243, 208, 120, 0.08);
+}
+
+.choice-emoji { font-size: 24px; }
+.choice-name { font-size: 13px; font-weight: 500; color: #f8fafc; }
+.choice-sub { font-size: 10.5px; color: rgba(224, 230, 237, 0.65); }
+
+.choice-option.selected {
+    background: rgba(243, 208, 120, 0.18);
+    box-shadow: inset 0 0 18px rgba(243, 208, 120, 0.2);
+}
+
+.choice-option.selected .choice-name { color: #f3d078; }
+.choice-option.dimmed { opacity: 0.36; filter: grayscale(0.6); }
+
+.stamp-badge {
+    display: none;
+    margin-top: 3px;
+    padding: 2px 8px;
+    border: 1px solid #f3d078;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #f3d078;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+}
+
+.choice-option.selected .stamp-badge {
+    display: inline-block;
+    animation: stampPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.golden-ticket {
+    background: linear-gradient(135deg, #f6d887 0%, #d9a441 50%, #f3cf73 100%);
+    color: #1f1605;
+    border: 1px solid #fff3c4;
+    box-shadow: 0 10px 28px rgba(217, 164, 65, 0.3);
+    padding: 13px 15px;
+}
+
+.golden-ticket-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(31, 22, 5, 0.3);
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+}
+
+.golden-title {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #241803;
+}
+
+.golden-serial { font-size: 10px; font-weight: 600; letter-spacing: 1px; opacity: 0.7; }
+.golden-desc { font-size: 12px; line-height: 1.4; margin-bottom: 10px; color: #2c1e06; font-weight: 500; }
+
+.golden-input-row { display: flex; gap: 7px; }
+.golden-input {
+    flex: 1;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(31, 22, 5, 0.35);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #1a1203;
+    outline: none;
+}
+
+.golden-lock-btn {
+    background: #1a1203;
+    color: #f3d078;
+    border: none;
+    border-radius: 8px;
+    padding: 0 13px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.golden-locked-view {
+    display: none;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px dashed rgba(31, 22, 5, 0.4);
+    border-radius: 8px;
+    padding: 9px 11px;
+}
+
+.golden-locked-view.show {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    animation: stampPop 0.35s ease;
+}
+
+.golden-wish-text {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1203;
+    word-break: break-word;
+    user-select: text;
+}
+
+.golden-edit-btn {
+    background: transparent;
+    border: 1px solid rgba(31, 22, 5, 0.4);
+    color: #1a1203;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.send-wrapper { display: none; margin-top: 14px; }
+.send-wrapper.show { display: block; }
+
+.send-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: #ffffff;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.38);
+}
+
+.send-status { margin-top: 7px; font-size: 11.5px; color: #f3d078; min-height: 15px; }
+
+@keyframes envelopeFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-9px); }
+}
+@keyframes pulseText {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+}
+@keyframes stampPop {
+    0% { transform: scale(1.35) rotate(-6deg); opacity: 0; }
+    100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+}
+/* ================= ЛЕНТОЧКИ НА КОНВЕРТЕ ================= */
+.ribbon-v, .ribbon-h {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(90deg, #b88428 0%, #f3d078 50%, #b88428 100%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.ribbon-v {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 18px;
+    transform: translateX(-50%);
+    border-left: 1px solid #fff3c4;
+    border-right: 1px solid #fff3c4;
+}
+
+.ribbon-h {
+    left: 0;
+    right: 0;
+    top: 113px;
+    height: 18px;
+    transform: translateY(-50%);
+    background: linear-gradient(180deg, #b88428 0%, #f3d078 50%, #b88428 100%);
+    border-top: 1px solid #fff3c4;
+    border-bottom: 1px solid #fff3c4;
+}
+
+.envelope-wrapper.opening .ribbon-v,
+.envelope-wrapper.opening .ribbon-h {
+    opacity: 0;
+    transform: scale(1.1);
+}
+/* ================= ОБЪЁМНЫЙ ЗОЛОТОЙ БАНТИК ================= */
+.bow {
+    position: absolute;
+    top: 113px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 110px;
+    height: 70px;
+    z-index: 4;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.bow-loop-left, .bow-loop-right {
+    position: absolute;
+    top: 8px;
+    width: 46px;
+    height: 30px;
+    background: linear-gradient(135deg, #ffe699 0%, #d4a038 55%, #996b15 100%);
+    border: 1px solid #fff3c4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 0 8px rgba(130, 88, 15, 0.4);
+}
+
+.bow-loop-left {
+    left: 6px;
+    border-radius: 50% 10% 10% 50% / 50% 20% 20% 50%;
+    transform: rotate(-14deg);
+}
+
+.bow-loop-right {
+    right: 6px;
+    border-radius: 10% 50% 50% 10% / 20% 50% 50% 20%;
+    transform: rotate(14deg);
+}
+
+.bow-tail-left, .bow-tail-right {
+    position: absolute;
+    top: 32px;
+    width: 16px;
+    height: 36px;
+    background: linear-gradient(180deg, #d4a038 0%, #996b15 100%);
+    border-left: 1px solid #fff3c4;
+    border-right: 1px solid #fff3c4;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+.bow-tail-left {
+    left: 32px;
+    transform: rotate(22deg);
+}
+
+.bow-tail-right {
+    right: 32px;
+    transform: rotate(-22deg);
+}
+
+.envelope-wrapper.opening .bow {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.25);
+}
+
     </style>
 </head>
 <body>
@@ -666,12 +1175,27 @@
     <canvas id="snow-canvas"></canvas>
     <canvas id="fireworks-canvas"></canvas>
 
-    <div class="garland">
-        <span></span><span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span><span></span>
+        <div class="envelope-screen" id="envelope-screen">
+        <div class="envelope-wrapper" id="envelope-trigger">
+            <div class="envelope-body">
+                <div class="envelope-letter-preview">Никуы нишы конверт ✨</div>
+                <div class="envelope-pocket"></div>
+            </div>
+            <div class="envelope-flap"></div>
+            <div class="ribbon-v"></div>
+            <div class="ribbon-h"></div>
+            <div class="bow">
+                <div class="bow-loop-left"></div>
+                <div class="bow-loop-right"></div>
+                <div class="bow-tail-left"></div>
+                <div class="bow-tail-right"></div>
+            </div>
+            <div class="wax-seal">N</div>
+        </div>
+        <div class="envelope-label" id="envelope-label">Для тебя • Нажми, чтобы открыть</div>
     </div>
 
-    <div class="card" id="card">
+   <div class="card" id="card">
         <div class="card-glare" id="glare"></div>
         <div class="card-content">
             <div class="star" id="magic-star" title="Нажми для искр">✦</div>
@@ -687,6 +1211,32 @@
             <button type="button" class="wish-btn" id="wish-btn">Открой секретную записку</button>
 
             <div class="secret-note" id="secret" data-text="«Самое ценное не спрячешь в подарочную коробочку — оно в тёплых встречах, смехе до слёз и главное в ощущении, что ты кому-то нужен. Salut my Chaos Creator. Хатысæй хо, кæуылты у. Ашы хатт нæ фесæфдтæн❤️»"></div>
+            <div class="gifts-section" id="gifts-section">
+                <div class="gifts-title">Твой подарочный билет на 2027 🎟</div>
+
+                <div class="ticket golden-ticket">
+                    <div class="golden-ticket-top">
+                        <span class="golden-title">✨ Золотой билет</span>
+                        <span class="golden-serial">№ 2027-VIP</span>
+                    </div>
+                    <div class="golden-desc">Даёт право на исполнение одного любого твоего желания. Впиши его сама:</div>
+                    
+                    <div class="golden-input-row" id="golden-input-row">
+                        <input type="text" class="golden-input" id="golden-input" placeholder="Напиши, чего хочешь..." maxlength="140">
+                        <button type="button" class="golden-lock-btn" id="golden-lock-btn">Вписать</button>
+                    </div>
+
+                    <div class="golden-locked-view" id="golden-locked-view">
+                        <span class="golden-wish-text" id="golden-wish-text"></span>
+                        <button type="button" class="golden-edit-btn" id="golden-edit-btn">Изменить</button>
+                    </div>
+                </div>
+
+                <div class="send-wrapper" id="send-wrapper">
+                    <button type="button" class="send-btn" id="send-btn">Сохранить и отправить в WhatsApp 💬</button>
+                    <div class="send-status" id="send-status"></div>
+                </div>
+            </div>
 
             <div class="signature">От WhoisTame • 2027</div>
             <div class="hint">Нажми на небо или снеговика ✨</div>
@@ -969,10 +1519,43 @@
                 requestAnimationFrame(loopFireworks);
             }
             loopFireworks();
+/* ================= ЛОГИКА КОНВЕРТА ================= */
+const envelopeScreen = document.getElementById('envelope-screen');
+const envelopeTrigger = document.getElementById('envelope-trigger');
+const envelopeLabel = document.getElementById('envelope-label');
+const cardEl = document.getElementById('card');
+let envelopeOpened = false;
+
+function openEnvelope() {
+    if (envelopeOpened) return;
+    envelopeOpened = true;
+
+    if (!isPlaying) {
+        toggleMusic(true);
+    }
+
+    const rect = envelopeTrigger.getBoundingClientRect();
+    spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 85);
+    boom(fw * 0.25, fh * 0.28, 60);
+    setTimeout(() => boom(fw * 0.75, fh * 0.25, 60), 200);
+
+    envelopeTrigger.classList.add('opening');
+
+    setTimeout(() => {
+        envelopeScreen.classList.add('hidden');
+        cardEl.classList.add('revealed');
+    }, 750);
+
+    setTimeout(() => {
+        envelopeScreen.style.display = 'none';
+    }, 1600);
+}
+
+if (envelopeTrigger) envelopeTrigger.addEventListener('click', openEnvelope);
+if (envelopeLabel) envelopeLabel.addEventListener('click', openEnvelope);
 
             const wishBtn = document.getElementById('wish-btn');
             const secretEl = document.getElementById('secret');
-            const cardEl = document.getElementById('card');
             let secretOpened = false;
 
             if (wishBtn && secretEl) {
@@ -1000,18 +1583,36 @@
                     setTimeout(() => boom(fw * 0.78, fh * 0.28, 65), 220);
                     setTimeout(() => boom(fw * 0.5, fh * 0.18, 80), 450);
 
-                    let idx = 0;
+                                        let idx = 0;
                     const typing = setInterval(() => {
                         secretEl.textContent += text.charAt(idx);
                         if (cardEl) cardEl.scrollTop = cardEl.scrollHeight;
                         idx++;
-                        if (idx >= text.length) clearInterval(typing);
+                        if (idx >= text.length) {
+                            clearInterval(typing);
+                            const giftsSection = document.getElementById('gifts-section');
+                            if (giftsSection) {
+                                giftsSection.style.display = 'block';
+                                giftsSection.style.opacity = '1';
+                                giftsSection.style.transform = 'translateY(0)';
+                            }
+                            setTimeout(() => {
+                                if (cardEl) {
+                                    cardEl.scrollTo({ top: cardEl.scrollHeight, behavior: 'smooth' });
+                                }
+                            }, 150);
+                        }
                     }, 32);
                 });
             }
 
             document.addEventListener('click', (e) => {
-                if (e.target.closest('.card') || e.target.closest('.sound-toggle') || e.target.closest('#snowman-runner')) return;
+                if (
+                    e.target.closest('.card') ||
+                    e.target.closest('.sound-toggle') ||
+                    e.target.closest('#snowman-runner') ||
+                    e.target.closest('#envelope-screen')
+                ) return;
                 boom(e.clientX, e.clientY, 55);
                 spawnGoldBurst(e.clientX, e.clientY, 20);
             });
@@ -1053,8 +1654,75 @@
                     glare.style.background = `radial-gradient(circle at ${gx}px ${gy}px, rgba(243, 208, 120, 0.16), transparent 60%)`;
                 });
             }
-        }
+/* ================= ЛОГИКА ЗОЛОТОГО БИЛЕТА И WHATSAPP ================= */
+const YOUR_WHATSAPP = '79891316625';
+let goldenWish = '';
 
+const goldenInputRow = document.getElementById('golden-input-row');
+const goldenInput = document.getElementById('golden-input');
+const goldenLockBtn = document.getElementById('golden-lock-btn');
+const goldenLockedView = document.getElementById('golden-locked-view');
+const goldenWishText = document.getElementById('golden-wish-text');
+const goldenEditBtn = document.getElementById('golden-edit-btn');
+const sendWrapper = document.getElementById('send-wrapper');
+const sendBtn = document.getElementById('send-btn');
+const sendStatus = document.getElementById('send-status');
+
+function checkTicketsReady() {
+    if (goldenWish) {
+        sendWrapper.classList.add('show');
+        setTimeout(() => {
+            if (cardEl) cardEl.scrollTo({ top: cardEl.scrollHeight, behavior: 'smooth' });
+        }, 100);
+    } else {
+        sendWrapper.classList.remove('show');
+    }
+}
+
+function lockGoldenWish() {
+    const val = goldenInput.value.trim();
+    if (!val) { goldenInput.focus(); return; }
+    goldenWish = val;
+    goldenWishText.textContent = `«${goldenWish}»`;
+    goldenInputRow.style.display = 'none';
+    goldenLockedView.classList.add('show');
+    const rect = goldenLockedView.getBoundingClientRect();
+    spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 55);
+    boom(fw * 0.5, fh * 0.22, 60);
+    checkTicketsReady();
+}
+
+if (goldenLockBtn) goldenLockBtn.addEventListener('click', (e) => { e.stopPropagation(); lockGoldenWish(); });
+if (goldenInput) goldenInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); lockGoldenWish(); } });
+if (goldenEditBtn) goldenEditBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    goldenWish = '';
+    goldenLockedView.classList.remove('show');
+    goldenInputRow.style.display = 'flex';
+    goldenInput.focus();
+    checkTicketsReady();
+});
+
+if (sendBtn) {
+    sendBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!goldenWish) return;
+        const reportText = `Я открыла открытку! ✨\n\n✨ Моё желание из Золотого билета: ${goldenWish}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(reportText).catch(() => {});
+        }
+        sendStatus.textContent = 'Открываю WhatsApp с готовым сообщением... ✨';
+        spawnGoldBurst(fw * 0.5, fh * 0.5, 80);
+
+        const waBase = 'https://wa.me';
+        const waNumber = '79891316625';
+        const waUrl = waBase + '/' + waNumber + '?text=' + encodeURIComponent(reportText);
+
+        setTimeout(() => { window.open(waUrl, '_blank'); }, 350);
+    });
+}
+
+}
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', startApp);
         } else {
